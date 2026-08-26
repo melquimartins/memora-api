@@ -9,16 +9,32 @@ datasource db {
 }
 
 model User {
-  id   Int    @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
   name     String
-  
   email    String @unique
-
   password String
+
+  workspaces Workspace[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("users")
+}
+
+model Workspace {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid()) @db.Uuid
+
+  name        String
+  description String?
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int  @map("user_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("workspaces")
 }
