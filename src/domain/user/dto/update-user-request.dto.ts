@@ -5,7 +5,10 @@ import { ToTitleCase } from "@/shared/decorators/to-title-case.decorator";
 import { IsName } from "@/shared/validators/is-name.validator";
 
 export class UpdateUserRequestDto {
-    @ApiProperty({ example: "Novo Nome de Exemplo", description: "Novo nome completo do usuário" })
+    @ApiProperty({
+        example: "Novo Nome de Exemplo",
+        description: "Novo nome completo do usuário",
+    })
     @ToTitleCase()
     @IsName()
     @IsNotEmpty({ message: "O nome é obrigatório." })

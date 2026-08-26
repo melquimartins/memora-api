@@ -3,10 +3,13 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 
 export function swaggerConfig(app: INestApplication) {
     const config = new DocumentBuilder()
-        .setTitle("Auth API")
-        .setDescription("Documentação da API de autenticação")
+        .setTitle("Memora API")
+        .setDescription(
+            "Está API RESTful faz parte do projeto **Memora**, um sistema de gerenciamento de estudo através de desafios.",
+        )
         .addTag("Autenticação", "Operações relacionadas à autenticação.")
         .addTag("Usuários", "Operações relacionadas a contas de usuários.")
+        .addTag("Área de Trabalho", "Operações relacionadas à gestão de áreas de trabalho.")
         .build();
 
     const document = SwaggerModule.createDocument(app, config);

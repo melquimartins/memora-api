@@ -4,7 +4,10 @@ import { IsNotEmpty } from "class-validator";
 import { IsPassword } from "@/shared/validators/is-password.validator";
 
 export class UpdatePasswordRequestDto {
-    @ApiProperty({ example: "SenhaAtual@123", description: "Senha atual do usuário para validação" })
+    @ApiProperty({
+        example: "SenhaAtual@123",
+        description: "Senha atual do usuário para validação",
+    })
     @IsPassword()
     @IsNotEmpty({ message: "A senha atual é obrigatória." })
     readonly currentPassword: string;
