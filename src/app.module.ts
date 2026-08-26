@@ -8,6 +8,7 @@ import { PrismaModule } from "@/db/prisma.module";
 import { AuthModule } from "@/domain/auth/auth.module";
 import { UserModule } from "@/domain/user/user.module";
 import { JwtStrategy } from "@/security/jwt-strategy";
+import { WorkspaceModule } from "./domain/workspace/workspace.module";
 
 @Module({
     imports: [
@@ -20,6 +21,7 @@ import { JwtStrategy } from "@/security/jwt-strategy";
         PrismaModule,
         UserModule,
         AuthModule,
+        WorkspaceModule,
         PassportModule,
     ],
     providers: [JwtStrategy],
