@@ -1,4 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { Transform } from "class-transformer";
 import { IsNotEmpty, IsOptional, Length, MaxLength } from "class-validator";
 
 export class CreateWorkspaceRequestDto {
@@ -15,6 +16,7 @@ export class CreateWorkspaceRequestDto {
         description: "Descrição da área de trabalho.",
         required: false,
     })
+    @Transform(({ value }) => (value === "" ? null : value))
     @IsOptional()
     @MaxLength(120, { message: "A descrição deve ter no máximo 120 caracteres." })
     description?: string | null;

@@ -75,7 +75,7 @@ export class CollectionService {
 
         const updatedCollection = await this.repository.update(collection.id, {
             name: request.name ?? collection.name,
-            description: request.description ?? collection.description,
+            description: request.description !== undefined ? request.description : collection.description,
         });
 
         return updatedCollection;

@@ -53,7 +53,7 @@ export class WorkspaceService {
 
         const updatedWorkspace = await this.repository.update(workspace.id, {
             name: request.name ?? workspace.name,
-            description: request.description ?? workspace.description,
+            description: request.description !== undefined ? request.description : workspace.description,
         });
 
         return updatedWorkspace;
