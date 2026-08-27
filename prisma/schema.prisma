@@ -48,6 +48,8 @@ model Collection {
   name        String
   description String?
 
+  questions Question[]
+
   workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   workspaceId Int       @map("workspace_id")
 
@@ -55,4 +57,27 @@ model Collection {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("collections")
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  OPEN
+}
+
+model Question {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid()) @db.Uuid
+
+  title          String
+  type           QuestionType @default(TRUE_FALSE)
+  expectedAnswer String?      @map("expected_answer")
+
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  collectionId Int        @map("collection_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("questions")
 }
