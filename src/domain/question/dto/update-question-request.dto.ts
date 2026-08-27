@@ -13,7 +13,7 @@ import {
 } from "class-validator";
 import { QuestionType } from "generated/prisma/client";
 
-class UpdateAlternativeDto {
+export class UpdateAlternativeDto {
     @ApiProperty({
         description: "UUID da alternativa existente (omitir para criar uma nova)",
         example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
