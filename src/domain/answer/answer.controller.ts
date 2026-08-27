@@ -1,5 +1,12 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query, UseGuards } from "@nestjs/common";
-import { ApiTags } from "@nestjs/swagger";
+import {
+    ApiCreatedResponse,
+    ApiNotFoundResponse,
+    ApiOkResponse,
+    ApiOperation,
+    ApiTags,
+    ApiUnauthorizedResponse,
+} from "@nestjs/swagger";
 import { JwtAuthGuard } from "@/security/jwt-auth.guard";
 import { CurrentUser } from "@/shared/decorators/current-user.decorator";
 import { PaginationMeta, PaginationQueryDto } from "@/shared/dto/pagination-query.dto";
@@ -17,6 +24,20 @@ export class AnswerController {
         private readonly mapper: AnswerMapper,
     ) {}
 
+    @ApiOperation({
+        summary: "Cria uma nova resposta.",
+        description: "Endpoint para criar uma resposta vinculada a uma questão.",
+    })
+    @ApiCreatedResponse({
+        description: "Resposta criada com sucesso.",
+        type: ResponseEnvelopeDto<AnswerResponseDto>,
+    })
+    @ApiNotFoundResponse({
+        description: "Questão não encontrada.",
+    })
+    @ApiUnauthorizedResponse({
+        description: "Não autorizado (cookie ausente ou inválido).",
+    })
     @Post()
     @HttpCode(HttpStatus.CREATED)
     @UseGuards(JwtAuthGuard)
@@ -33,6 +54,20 @@ export class AnswerController {
         return new ResponseEnvelopeDto("Resposta criada com sucesso.", response);
     }
 
+    @ApiOperation({
+        summary: "Retorna todas as respostas da questão.",
+        description: "Endpoint para listar respostas paginadas de uma questão.",
+    })
+    @ApiOkResponse({
+        description: "Respostas obtidas com sucesso.",
+        type: ResponseEnvelopeDto<{ data: AnswerResponseDto[]; meta: PaginationMeta }>,
+    })
+    @ApiNotFoundResponse({
+        description: "Nenhuma resposta encontrada.",
+    })
+    @ApiUnauthorizedResponse({
+        description: "Não autorizado (cookie ausente ou inválido).",
+    })
     @Get()
     @HttpCode(HttpStatus.OK)
     @UseGuards(JwtAuthGuard)
@@ -55,6 +90,20 @@ export class AnswerController {
         return new ResponseEnvelopeDto("Respostas obtidas com sucesso.", { data: answers, meta });
     }
 
+    @ApiOperation({
+        summary: "Retorna uma resposta pelo UUID.",
+        description: "Endpoint para obter detalhes de uma resposta específica.",
+    })
+    @ApiOkResponse({
+        description: "Resposta obtida com sucesso.",
+        type: ResponseEnvelopeDto<AnswerResponseDto>,
+    })
+    @ApiNotFoundResponse({
+        description: "Resposta não encontrada.",
+    })
+    @ApiUnauthorizedResponse({
+        description: "Não autorizado (cookie ausente ou inválido).",
+    })
     @Get(":answerUuid")
     @HttpCode(HttpStatus.OK)
     @UseGuards(JwtAuthGuard)
@@ -71,6 +120,20 @@ export class AnswerController {
         return new ResponseEnvelopeDto("Resposta obtida com sucesso.", response);
     }
 
+    @ApiOperation({
+        summary: "Deleta uma resposta pelo UUID.",
+        description: "Endpoint para remover uma resposta.",
+    })
+    @ApiOkResponse({
+        description: "Resposta deletada com sucesso.",
+        type: ResponseEnvelopeDto<void>,
+    })
+    @ApiNotFoundResponse({
+        description: "Resposta não encontrada.",
+    })
+    @ApiUnauthorizedResponse({
+        description: "Não autorizado (cookie ausente ou inválido).",
+    })
     @Delete(":answerUuid")
     @HttpCode(HttpStatus.OK)
     @UseGuards(JwtAuthGuard)

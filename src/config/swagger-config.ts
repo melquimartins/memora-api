@@ -12,6 +12,7 @@ export function swaggerConfig(app: INestApplication) {
         .addTag("Área de Trabalho", "Operações relacionadas à gestão de áreas de trabalho.")
         .addTag("Coleção", "Operações relacionadas à gestão de coleções.")
         .addTag("Questão", "Operações relacionadas à gestão de questões.")
+        .addTag("Resposta", "Operações relacionadas à gestão de respostas.")
         .build();
 
     const document = SwaggerModule.createDocument(app, config);
