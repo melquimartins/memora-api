@@ -9,7 +9,7 @@ export type Alternative = {
 export interface CreateQuestionParams {
     title: string;
     type: QuestionType;
-    expectedAnswer?: string;
+    expectedAnswer?: string | null;
     alternatives: Alternative[];
     collectionId: number;
 }
@@ -38,6 +38,6 @@ export type UpdateAlternativeParam = {
 export interface UpdateQuestionParams {
     title?: string;
     type?: QuestionType;
-    expectedAnswer?: string;
+    expectedAnswer?: string | null;
     alternatives?: UpdateAlternativeParam[];
 }
