@@ -10,6 +10,7 @@ import { UserModule } from "@/domain/user/user.module";
 import { JwtStrategy } from "@/security/jwt-strategy";
 import { CollectionModule } from "./domain/collection/collection.module";
 import { WorkspaceModule } from "./domain/workspace/workspace.module";
+import { QuestionModule } from "./domain/question/question.module";
 
 @Module({
     imports: [
@@ -24,6 +25,7 @@ import { WorkspaceModule } from "./domain/workspace/workspace.module";
         AuthModule,
         WorkspaceModule,
         CollectionModule,
+        QuestionModule,
         PassportModule,
     ],
     providers: [JwtStrategy],

@@ -16,5 +16,6 @@ import { CollectionService } from "./collection.service";
             useClass: PrismaCollectionRepository,
         },
     ],
+    exports: [CollectionRepository],
 })
 export class CollectionModule {}
