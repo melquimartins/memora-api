@@ -73,6 +73,8 @@ model Question {
   type           QuestionType @default(TRUE_FALSE)
   expectedAnswer String?      @map("expected_answer")
 
+  alternatives Alternative[]
+
   collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
   collectionId Int        @map("collection_id")
 
@@ -80,4 +82,20 @@ model Question {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("questions")
+}
+
+model Alternative {
+  id   Int    @id @default(autoincrement())
+  uuid String @unique @default(uuid()) @db.Uuid
+
+  text      String
+  isCorrect Boolean @default(false)
+
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId Int      @map("question_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("alternatives")
 }
