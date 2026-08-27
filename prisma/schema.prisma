@@ -110,8 +110,8 @@ model Answer {
   text      String?
   isCorrect Boolean @default(false)
 
-  alternative   Alternative? @relation(fields: [alternativeId], references: [id])
-  alternativeId Int?         @unique @map("alternative_id")
+  alternative     Alternative? @relation(fields: [alternativeUuid], references: [uuid])
+  alternativeUuid String?      @unique @map("alternative_id") @db.Uuid
 
   question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
   questionId Int      @map("question_id")

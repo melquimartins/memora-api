@@ -1,9 +1,9 @@
 import { Module } from "@nestjs/common";
-import { QuestionController } from "./question.controller";
-import { QuestionService } from "./question.service";
-import { PrismaQuestionRepository, QuestionRepository } from "./question.repository";
 import { CollectionModule } from "../collection/collection.module";
+import { QuestionController } from "./question.controller";
 import { QuestionMapper } from "./question.mapper";
+import { PrismaQuestionRepository, QuestionRepository } from "./question.repository";
+import { QuestionService } from "./question.service";
 
 @Module({
     imports: [CollectionModule],
@@ -16,5 +16,6 @@ import { QuestionMapper } from "./question.mapper";
             useClass: PrismaQuestionRepository,
         },
     ],
+    exports: [QuestionRepository],
 })
 export class QuestionModule {}

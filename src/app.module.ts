@@ -8,9 +8,10 @@ import { PrismaModule } from "@/db/prisma.module";
 import { AuthModule } from "@/domain/auth/auth.module";
 import { UserModule } from "@/domain/user/user.module";
 import { JwtStrategy } from "@/security/jwt-strategy";
+import { AnswerModule } from "./domain/answer/answer.module";
 import { CollectionModule } from "./domain/collection/collection.module";
-import { WorkspaceModule } from "./domain/workspace/workspace.module";
 import { QuestionModule } from "./domain/question/question.module";
+import { WorkspaceModule } from "./domain/workspace/workspace.module";
 
 @Module({
     imports: [
@@ -26,6 +27,7 @@ import { QuestionModule } from "./domain/question/question.module";
         WorkspaceModule,
         CollectionModule,
         QuestionModule,
+        AnswerModule,
         PassportModule,
     ],
     providers: [JwtStrategy],
