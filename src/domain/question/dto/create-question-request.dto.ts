@@ -13,7 +13,7 @@ import {
 } from "class-validator";
 import { QuestionType } from "generated/prisma/client";
 
-class Alternative {
+class CreateAlternative {
     @ApiProperty({
         description: "Texto da alternativa",
         example: "Brasília é a capital do Brasil",
@@ -26,9 +26,8 @@ class Alternative {
         description: "Indica se a alternativa é correta",
         example: true,
     })
-    @IsOptional()
     @IsBoolean({ message: "O campo isCorrect deve ser um booleano." })
-    isCorrect?: boolean;
+    isCorrect: boolean;
 }
 
 export class CreateQuestionRequestDto {
@@ -43,7 +42,7 @@ export class CreateQuestionRequestDto {
     @ApiProperty({
         description: "Tipo da questão",
         example: QuestionType.TRUE_FALSE,
-        enum: QuestionType
+        enum: QuestionType,
     })
     @IsEnum(QuestionType, { message: "O tipo da questão é inválido." })
     type: QuestionType;
@@ -51,7 +50,7 @@ export class CreateQuestionRequestDto {
     @ApiProperty({
         description: "Resposta esperada da questão",
         example: null,
-        required: false
+        required: false,
     })
     @IsOptional()
     @Length(3, 255, { message: "A resposta esperada da questão deve ter entre 3 e 255 caracteres." })
@@ -69,13 +68,13 @@ export class CreateQuestionRequestDto {
                 isCorrect: false,
             },
         ],
-        required: false
+        required: false,
     })
-    @Type(() => Alternative)
+    @Type(() => CreateAlternative)
     @ValidateNested({ each: true })
-    @ArrayMaxSize(4, { message: "A questão deve ter menos que 5 alternativas." })
-    @ArrayMinSize(2, { message: "A questão deve ter mais que uma alternativa." })
+    @ArrayMaxSize(5, { message: "A questão não pode ter mais que 5 alternativas." })
+    @ArrayMinSize(2, { message: "A questão deve ter pelo menos 2 alternativas." })
     @IsArray({ message: "As alternativas devem ser um array." })
     @IsOptional()
-    alternatives?: Alternative[];
+    alternatives?: CreateAlternative[];
 }

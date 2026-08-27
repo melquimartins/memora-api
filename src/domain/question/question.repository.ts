@@ -1,11 +1,12 @@
+import { Injectable } from "@nestjs/common";
+import { QuestionType } from "generated/prisma/client";
 import { PrismaService } from "@/db/prisma.service";
 import { PaginationParams } from "@/shared/dto/pagination-query.dto";
-import { Injectable } from "@nestjs/common";
 import {
     CreateQuestionParams,
-    QuestionWithAlternatives,
     FindQuestionsParams,
     QuestionPaginationResponse,
+    QuestionWithAlternatives,
     UpdateQuestionParams,
 } from "./question.types";
 
@@ -166,11 +167,28 @@ export class PrismaQuestionRepository extends PrismaService implements QuestionR
         const { title, type, expectedAnswer, alternatives } = data;
 
         return await this.$transaction(async (tx) => {
-            if (alternatives && alternatives.length > 0) {
+            if (type === QuestionType.OPEN) {
+                await tx.alternative.deleteMany({
+                    where: { questionId: id },
+                });
+            } else if (alternatives !== undefined) {
+                const receivedUuids = alternatives
+                    .filter((alt) => alt.uuid !== undefined && alt.uuid !== null)
+                    .map((alt) => alt.uuid as string);
+
+                // Deleta alternativas existentes que não foram enviadas na requisição
+                await tx.alternative.deleteMany({
+                    where: {
+                        questionId: id,
+                        uuid: { notIn: receivedUuids },
+                    },
+                });
+
+                // Atualiza existentes ou cria novas alternativas
                 for (const alt of alternatives) {
                     if (alt.uuid) {
                         await tx.alternative.update({
-                            where: { uuid: alt.uuid },
+                            where: { uuid: alt.uuid, questionId: id },
                             data: {
                                 ...(alt.text !== undefined && { text: alt.text }),
                                 ...(alt.isCorrect !== undefined && { isCorrect: alt.isCorrect }),
