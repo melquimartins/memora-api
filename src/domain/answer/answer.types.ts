@@ -8,7 +8,7 @@ export interface AnswerPaginationResponse {
 
 export interface CreateAnswerParams {
     text?: string;
-    alternativeUuid?: string;
+    alternativeUuids?: string[];
     isCorrect?: boolean;
     questionId: number;
 }
@@ -22,6 +22,6 @@ export interface FindAnswersParams {
 
 export interface UpdateAnswerParams {
     text?: string | null;
-    alternativeId?: number | null;
+    alternativeUuids?: string[];
     isCorrect?: boolean;
 }

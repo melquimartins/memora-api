@@ -86,7 +86,7 @@ export class AnswerService {
             correctAlternativeUuids.every((uuid, uuidx) => uuid === userSelectedUuids[uuidx]);
 
         return await this.repository.create({
-            alternativeUuid: selectedAlternatives[0]?.uuid,
+            alternativeUuids: selectedAlternatives.map((a) => a.uuid),
             isCorrect,
             questionId: question.id,
         });

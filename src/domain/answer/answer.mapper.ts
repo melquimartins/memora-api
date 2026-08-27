@@ -8,7 +8,7 @@ export class AnswerMapper {
         return {
             uuid: answer.uuid,
             text: answer.text,
-            alternativeUuid: answer.alternativeUuid,
+            alternativeUuids: answer.alternativeUuids,
             isCorrect: answer.isCorrect,
             createdAt: answer.createdAt,
             updatedAt: answer.updatedAt,
